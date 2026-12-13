@@ -278,7 +278,7 @@ const CROPS={Sebze:['Domates','Biber','Marul','Kabakgil','Baklagil','Kereviz-Hav
 let G='Tümü',C=null,Q='';
 const nImg=V.reduce((a,v)=>a+v.imgs.length,0);
 $('#stats').innerHTML=`<div><b>${V.length}</b><span>hastalık etmeni</span></div><div><b>${nImg}</b><span>fotoğraf</span></div><div><b>${new Set(V.flatMap(v=>v.urun)).size}</b><span>ürün grubu</span></div>`;
-$('#mosaic').innerHTML=HERO.map(([id,k])=>{const v=byId[id];return `<a href="#${v.id}"><img src="${src(v.imgs[k])}" alt="${esc(v.ad)}"><span>${esc(v.kis)}</span></a>`}).join('');
+$('#mosaic').innerHTML=HERO.map(([id,k])=>{const v=byId[id];return `<a href="#${v.id}"><img src="${(window.HEROIMG&&HEROIMG[id])||src(v.imgs[k])}" alt="${esc(v.ad)}"><span>${esc(v.kis&&v.kis!=="—"?v.kis:v.ad)}</span></a>`}).join('');
 function chips(){
  $('#g1').innerHTML=GROUPS.map(g=>`<button class="chip big" aria-pressed="${g===G}" data-g="${g}">${g}</button>`).join('');
  const list=G==='Tümü'?[]:CROPS[G];
